@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e3b2c">
+  <title>Secret Santa · el amigo invisible que no se chusmea</title>
+  <meta name="description" content="Armá el amigo invisible en un minuto, mandale a cada uno su link por WhatsApp y que nadie se entere de nada. Gratis, sin registrarse y sin instalar nada.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Secret Santa 🎅 el amigo invisible que no se chusmea">
+  <meta property="og:description" content="Armá el sorteo, mandá los links por WhatsApp y que nadie se entere. Gratis y sin registrarse.">
+  <meta property="og:image" content="https://ramiroabadie.github.io/secret-santa/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <div class="lights" aria-hidden="true"></div>
+
+  <div class="page wrap">
+    <header class="site-header">
+      <a class="brand" href="./" data-act="home">
+        <img src="img/favicon.svg" alt="" width="28" height="28">
+        Secret Santa
+      </a>
+    </header>
+
+    <main>
+      <!-- ============ PORTADA ============ -->
+      <div id="home">
+        <section class="hero">
+          <div class="sticker" aria-hidden="true"><span>Navidad<b>35°</b>edición verano</span></div>
+
+          <h1 class="hero-title">
+            <span class="t1">Secret</span>
+            <span class="t2">Santa</span>
+          </h1>
+
+          <p class="tagline">el amigo invisible que no se chusmea</p>
+
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 170 150" width="170" height="150">
+              <ellipse cx="80" cy="144" rx="66" ry="6" fill="#000" opacity=".25"/>
+              <rect x="22" y="62" width="116" height="80" rx="6" fill="#d42a3c"/>
+              <g fill="#fdf6e8">
+                <circle cx="40" cy="80" r="4"/><circle cx="58" cy="118" r="4"/><circle cx="112" cy="84" r="4"/>
+                <circle cx="122" cy="124" r="4"/><circle cx="36" cy="128" r="3"/><circle cx="104" cy="106" r="3"/>
+              </g>
+              <rect x="14" y="46" width="132" height="22" rx="5" fill="#a8182a"/>
+              <rect x="72" y="46" width="16" height="96" fill="#eab04c"/>
+              <rect x="72" y="46" width="16" height="22" fill="#c98b25"/>
+              <path d="M80 46c-8-20-34-28-38-14-4 12 22 16 38 14zM80 46c8-20 34-28 38-14 4 12-22 16-38 14z" fill="#eab04c" stroke="#b67a1c" stroke-width="2"/>
+              <circle cx="80" cy="45" r="6" fill="#c98b25"/>
+              <g transform="rotate(12 140 92)">
+                <path d="M120 82 L134 72 L166 72 L166 104 L134 104 L120 94Z" fill="#d2a874"/>
+                <circle cx="131" cy="88" r="3" fill="#0e3b2c"/>
+                <text x="138" y="86" font-family="Caveat, cursive" font-weight="700" font-size="11" fill="#1d2b3a">Para:</text>
+                <text x="138" y="99" font-family="Caveat, cursive" font-weight="700" font-size="14" fill="#1d2b3a">vos</text>
+              </g>
+              <path d="M112 74 Q122 76 124 82" fill="none" stroke="#fdf6e8" stroke-width="1.5"/>
+            </svg>
+            <img src="img/ojotas.svg" alt="" width="84" height="49">
+          </div>
+
+          <p class="lead">Armá el sorteo en un minuto, mandale a cada uno <b>su</b> link por WhatsApp y que cada cual descubra a quién le toca desde su celu, cuando quiera. Nadie más se entera. Ni el elfo que lo organiza.</p>
+
+          <a class="btn btn-big" href="#armar"><span class="ico">🎄</span> Armar un sorteo</a>
+
+          <ul class="badges">
+            <li>Gratis</li>
+            <li>Sin registrarse</li>
+            <li>Sin instalar nada</li>
+            <li>Sin servidores que guarden nada</li>
+          </ul>
+        </section>
+
+        <section class="section" id="mine-section" hidden>
+          <h2>Tus <em>sorteos</em></h2>
+          <ul class="my-list" id="mine"></ul>
+        </section>
+
+        <section class="section" id="armar">
+          <h2>¿Cómo lo <em>armamos</em>?</h2>
+          <p class="muted">Elegí según cuánto confíen en el elfo 😏</p>
+          <div class="modes">
+            <article class="card mode">
+              <div class="tag-title">Modo rápido</div>
+              <div class="emoji" aria-hidden="true">⚡</div>
+              <h3>Cargás los nombres vos</h3>
+              <p>Escribís la lista, marcás las parejas, sorteás y mandás un link a cada uno. Listo en un minuto.</p>
+              <p class="ideal">ideal para la familia</p>
+              <button class="btn btn-block" data-new="rapido">Armar rápido</button>
+            </article>
+            <article class="card mode">
+              <div class="tag-title">Modo a ciegas</div>
+              <div class="emoji" aria-hidden="true">🙈</div>
+              <h3>Cada uno escribe su carta</h3>
+              <p>Mandás una invitación al grupo, cada uno escribe su carta a Papá Noel con una palabra secreta y te la devuelve. Ni vos vas a poder espiar.</p>
+              <p class="ideal">ideal para el laburo</p>
+              <button class="btn btn-green btn-block" data-new="ciegas">Armar a ciegas</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Cómo <em>funciona</em></h2>
+          <ol class="steps">
+            <li><b>Armás el sorteo</b>Nombre, fecha, presupuesto y quiénes juegan. Si hay parejas que no se pueden tocar, las marcás.</li>
+            <li><b>Mandás los links</b>Cada persona recibe su propio link por WhatsApp. No hace falta estar todos juntos.</li>
+            <li><b>Cada uno abre su regalo</b>Desata el moño, rompe el papel y descubre a quién le regala. Con la carta a Papá Noel de esa persona, si escribió una.</li>
+          </ol>
+        </section>
+
+        <section class="section faq">
+          <h2>Preguntas de <em>los chusmas</em></h2>
+          <details>
+            <summary>¿Dónde se guardan los datos?</summary>
+            <p>En ningún lado. El resultado del sorteo viaja cifrado adentro de cada link, en la parte que los navegadores nunca le mandan a ningún servidor. El organizador guarda su sorteo sólo en su propio navegador.</p>
+          </details>
+          <details>
+            <summary>¿El que organiza puede ver a quién le tocó a quién?</summary>
+            <p>En el modo rápido la página nunca se lo muestra, pero como tiene todos los links, si quiere puede abrir uno ajeno a propósito. En el modo a ciegas no puede: cada sobre se cierra con la palabra secreta de quien lo recibe.</p>
+          </details>
+          <details>
+            <summary>¿Y si alguien pierde su link?</summary>
+            <p>El organizador lo puede reenviar desde este mismo navegador: el sorteo queda guardado acá. En el modo a ciegas, además, cada uno puede abrir su regalo en cualquier celu con su palabra secreta.</p>
+          </details>
+          <details>
+            <summary>¿Cuesta algo? ¿Tiene publicidad?</summary>
+            <p>No y no. Es un proyecto de código abierto, sin cookies, sin registro y sin publicidad.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar algo después de sortear?</summary>
+            <p>Como no hay servidor, los links ya mandados no se pueden modificar. Si cambia algo importante, se rehace el sorteo y se mandan links nuevos.</p>
+          </details>
+        </section>
+      </div>
+
+      <!-- ============ TALLER DEL ELFO (editor) ============ -->
+      <div id="editor" hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <img class="ojotas" src="img/ojotas.svg" alt="" width="64" height="37">
+      <p>Hecho a 35° a la sombra, en el hemisferio sur.</p>
+      <p>Sin cookies · sin registro · <a href="https://github.com/RamiroAbadie/secret-santa" rel="noopener">código abierto</a></p>
+    </footer>
+  </div>
+
+  <dialog id="dialog">
+    <h3 id="dialog-title"></h3>
+    <p id="dialog-text"></p>
+    <div class="btn-row">
+      <button class="btn" id="dialog-ok">Dale</button>
+      <button class="btn btn-light" id="dialog-cancel">Mejor no</button>
+    </div>
+  </dialog>
+</body>
+</html>

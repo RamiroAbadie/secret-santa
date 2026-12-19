@@ -1,0 +1,30 @@
+name: secret-santa
+
+services:
+  # El sitio, igual que en producción: http://localhost:8080
+  web:
+    build: .
+    image: ghcr.io/ramiroabadie/secret-santa:latest
+    ports:
+      - "${PORT:-8080}:8080"
+
+  # Tests (unitarios + punta a punta en celular) contra el contenedor "web":
+  #   docker compose run --rm test
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    depends_on:
+      web:
+        condition: service_healthy
+    # Comparte la red del contenedor "web" para usar http://localhost
+    # (los navegadores sólo habilitan la criptografía en HTTPS o localhost).
+    network_mode: "service:web"
+    environment:
+      BASE_URL: http://localhost:8080/secret-santa/
+      CI: ${CI:-}
+      SCREENSHOTS: ${SCREENSHOTS:-}
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./test-results:/app/test-results
