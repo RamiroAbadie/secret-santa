@@ -61,7 +61,8 @@ Una web para organizar el **amigo invisible** con la familia, los amigos o el la
   - **Modo rápido:** el contenido se cifra con AES-GCM y la llave va en el mismo link. Mirando la URL no se puede leer nada, pero quien tiene el link puede abrirlo. Por eso la página nunca le muestra el resultado al organizador y pide confirmar "¿Sos vos?".
   - **Modo a ciegas:** cada participante genera en su celu un par de claves ECDH P-256. El organizador recibe sólo la clave pública, y cada regalo se cifra para esa clave: sin la clave privada no se abre. La clave privada queda guardada en el navegador del participante y, además, envuelta con su palabra secreta (PBKDF2 con 400.000 iteraciones + AES-GCM). Así puede abrir su regalo desde cualquier dispositivo.
 - **El organizador guarda su sorteo sólo en su navegador** (`localStorage`), para poder reenviar un link si alguien lo pierde.
-- **Sin cookies, sin analytics, sin recursos externos:** las tipografías están incluidas en el sitio y hay una Content-Security-Policy estricta.
+- **Sin cookies ni recursos externos:** las tipografías y los scripts están incluidos en el sitio y hay una Content-Security-Policy estricta.
+- **Estadísticas anónimas con [GoatCounter](https://www.goatcounter.com):** se cuenta qué página se abrió y algunos eventos (sorteo creado, sorteo hecho, carta escrita, regalo abierto, guía empezada y terminada), siempre con un título fijo. Nunca se manda lo que va después del `#`, ni el título de la pestaña (que puede tener nombres), ni la dirección completa de la página anterior. Lo que pasa en el sorteo de prueba de la guía no se cuenta. Está en [`site/js/lib/stats.js`](site/js/lib/stats.js), y hay un test que intercepta todo lo que se manda y falla si aparece un nombre.
 
 > **Límite honesto:** en los dos modos el organizador es quien hace el sorteo, así que podría hacer trampa. En el modo a ciegas lo que no puede es espiar.
 
@@ -102,7 +103,8 @@ site/                 ← la web (esto es exactamente lo que se publica)
   regalo/             página donde se abre el regalo
   carta/              carta a Papá Noel (inscripción del modo a ciegas)
   css/styles.css      todo el estilo
-  js/lib/             lógica: sorteo, cifrado, links, formato, calendario
+  js/lib/             lógica: sorteo, cifrado, links, formato, estadísticas
+  js/vendor/          script de GoatCounter (copia local)
   js/pages/           una por página
   js/fx/              nieve, papel picado y luces
   fonts/ img/         tipografías (OFL) e imágenes

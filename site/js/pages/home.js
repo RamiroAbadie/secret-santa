@@ -13,6 +13,7 @@ import {
 } from '../lib/links.js';
 import { formatBudget, formatDate, splitNames } from '../lib/format.js';
 import { initGuide } from './guia.js';
+import { countPage, countEvent } from '../lib/stats.js';
 
 decorate();
 
@@ -80,6 +81,7 @@ homeEl.addEventListener('click', async (e) => {
   if (nw) {
     const s = createSorteo(nw.dataset.new);
     store.saveSorteo(s);
+    countEvent('sorteo-creado-' + s.mode);
     go('#/sorteo/' + s.id);
     window.scrollTo({ top: 0 });
     return;
@@ -597,6 +599,7 @@ async function doDraw(btn) {
     s.sent = {};
     s.drawnAt = Date.now();
     save();
+    if (!s.demo) countEvent('sorteo-hecho-' + s.mode);
   } catch (err) {
     console.error(err);
     toast('Algo salió mal armando los links 😕');
@@ -682,3 +685,4 @@ async function importReplies(text) {
 
 route();
 initGuide('home');
+countPage('Inicio');

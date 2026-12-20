@@ -9,6 +9,7 @@ import { html, $, mount, toast, prefersReducedMotion } from '../lib/html.js';
 import * as store from '../lib/store.js';
 import { createSorteo } from '../lib/sorteo.js';
 import { rootUrl } from '../lib/links.js';
+import { countEvent } from '../lib/stats.js';
 
 const STATE = 'ss:guia';
 const SEEN = 'ss:guia:visto:v1';
@@ -200,8 +201,12 @@ export function initGuide(p, { sid } = {}) {
   if (page === 'home' && !location.hash && !wasSeen() && store.listSorteos().length === 0) offer();
 }
 
+/** ¿Hay una guía en curso? (lo que pase en el sorteo de prueba no se cuenta) */
+export const guideActive = () => !!st;
+
 function start() {
   markSeen();
+  countEvent('guia-empezada');
   st = { i: 0, sid: null };
   save();
   if (here() !== 'home') goTo('home');
@@ -222,6 +227,7 @@ function close({ quiet = false } = {}) {
 
 function finish({ remove }) {
   const sid = st?.sid;
+  countEvent('guia-terminada');
   close({ quiet: true });
   if (remove && sid) store.deleteSorteo(sid);
   location.href = rootUrl('');

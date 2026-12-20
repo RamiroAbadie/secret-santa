@@ -9,8 +9,10 @@ import { createIdentity, keyId } from '../lib/seal.js';
 import * as store from '../lib/store.js';
 import { addReply } from '../lib/sorteo.js';
 import { formatBudget, formatDate, cleanName } from '../lib/format.js';
+import { countPage, countEvent } from '../lib/stats.js';
 
 decorate();
+countPage('Carta');
 // Si cambia el link (otro regalo en la misma pestaña), empezamos de cero
 window.addEventListener('hashchange', () => location.reload());
 
@@ -96,6 +98,7 @@ function showForm(prefill = {}) {
         local = addReply(s, { name: n, wish: w, pub: id.pub, wk: id.wk });
         store.saveSorteo(s);
       }
+      countEvent('carta-escrita');
       showDone(carta, { local });
     } catch (err) {
       console.error(err);

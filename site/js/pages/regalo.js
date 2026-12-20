@@ -7,7 +7,8 @@ import { parseGiftHash } from '../lib/links.js';
 import { unlockIdentity, openFor, keyId } from '../lib/seal.js';
 import * as store from '../lib/store.js';
 import { formatBudget, formatDate, countdown } from '../lib/format.js';
-import { initGuide } from './guia.js';
+import { initGuide, guideActive } from './guia.js';
+import { countPage, countEvent } from '../lib/stats.js';
 
 decorate();
 // Si cambia el link (otro regalo en la misma pestaña), empezamos de cero
@@ -17,6 +18,7 @@ const app = $('#app');
 const STRIPS = 6;
 let data = null; // lo que viene en el link
 let secret = null; // { r, w } a quién le regalás
+let counted = false; // el "regalo abierto" se cuenta una vez por visita
 
 init();
 
@@ -24,6 +26,7 @@ async function init() {
   try {
     data = await parseGiftHash(location.hash);
   } catch {
+    countPage('Regalo');
     return showBroken();
   }
   if (data.mode === 'simple') secret = { r: data.r, w: data.w };
@@ -31,6 +34,8 @@ async function init() {
   renderScene();
   showGate();
   initGuide('regalo', { sid: data.s });
+  // Lo que pasa en el sorteo de prueba de la guía no se cuenta
+  if (!guideActive()) countPage('Regalo');
 }
 
 // ---------------------------------------------------------------------
@@ -299,6 +304,8 @@ function showTear() {
 function reveal() {
   const ev = data.e || {};
   vibrate([30, 60, 30, 60, 80]);
+  if (!counted && !guideActive()) countEvent('regalo-abierto');
+  counted = true;
   const rect = $('#gift-area').getBoundingClientRect();
   confetti({ x: (rect.left + rect.width / 2) / innerWidth, y: (rect.top + rect.height / 2) / innerHeight });
   setHelp(html`<b>¡Listo!</b> No se lo cuentes a nadie 🤫`);
