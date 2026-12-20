@@ -3,7 +3,7 @@
 FROM nginx:1.28-alpine
 
 LABEL org.opencontainers.image.title="Secret Santa" \
-      org.opencontainers.image.description="Amigo invisible sin registro, sin servidor y sin chusmas." \
+      org.opencontainers.image.description="Amigo invisible sin registro y sin servidor." \
       org.opencontainers.image.source="https://github.com/RamiroAbadie/secret-santa" \
       org.opencontainers.image.licenses="MIT"
 

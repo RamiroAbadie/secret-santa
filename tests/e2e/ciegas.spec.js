@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { watchErrors, urlFromWhatsapp, openGift, shot } from './helpers.js';
+import { test, expect, watchErrors, urlFromWhatsapp, openGift, shot } from './helpers.js';
 
 const PEOPLE = [
   { name: 'Caro', wish: 'Plantas y macetas lindas', secret: 'Pan dulce con frutas' },
@@ -7,25 +6,25 @@ const PEOPLE = [
   { name: 'Sofi', wish: 'Libros de Mariana Enriquez', secret: 'garrapiñada' },
 ];
 
-test('modo a ciegas de punta a punta', async ({ page: elf, browser }, info) => {
+test('modo a ciegas de punta a punta', async ({ page: org, browser }, info) => {
   // Cifrar con palabra secreta es lento a propósito (y más en navegadores emulados)
   test.setTimeout(600_000);
   const tag = info.project.name;
-  const errors = watchErrors(elf);
+  const errors = watchErrors(org);
 
-  // El elfo arma el sorteo
-  await elf.goto('./');
-  await elf.getByRole('button', { name: 'Armar a ciegas' }).click();
-  await elf.locator('[data-f="ev.n"]').fill('Brindis de la oficina');
-  await elf.locator('[data-f="ev.b"]').fill('15000');
-  await elf.locator('[data-f="ev.o"]').fill('Rama');
-  await elf.locator('[data-f="ev.o"]').blur();
-  await elf.locator('[data-f="phone"]').fill('54 9 11 2233 4455');
-  await elf.locator('[data-f="phone"]').blur();
-  await expect(elf.locator('#invite-url')).toContainText('/carta/#');
-  await expect(elf.locator('#invite-wa')).toHaveAttribute('href', /wa\.me\/\?text=/);
-  const inviteUrl = (await elf.locator('#invite-url').textContent()).trim();
-  await shot(elf, `${tag}-ciegas-invite`);
+  // El organizador arma el sorteo
+  await org.goto('./');
+  await org.getByRole('button', { name: 'Armar a ciegas' }).click();
+  await org.locator('[data-f="ev.n"]').fill('Brindis de la oficina');
+  await org.locator('[data-f="ev.b"]').fill('15000');
+  await org.locator('[data-f="ev.o"]').fill('Rama');
+  await org.locator('[data-f="ev.o"]').blur();
+  await org.locator('[data-f="phone"]').fill('54 9 11 2233 4455');
+  await org.locator('[data-f="phone"]').blur();
+  await expect(org.locator('#invite-url')).toContainText('/carta/#');
+  await expect(org.locator('#invite-wa')).toHaveAttribute('href', /wa\.me\/\?text=/);
+  const inviteUrl = (await org.locator('#invite-url').textContent()).trim();
+  await shot(org, `${tag}-ciegas-invite`);
 
   // Cada uno escribe su carta en su celu
   const ctxs = {};
@@ -51,32 +50,32 @@ test('modo a ciegas de punta a punta', async ({ page: elf, browser }, info) => {
     expect(errs).toEqual([]);
   }
 
-  // El elfo recibe las dos primeras tocando el link, y la tercera pegando el chat
+  // El organizador recibe las dos primeras tocando el link, y la tercera pegando el chat
   for (const r of replies.slice(0, 2)) {
-    await elf.goto(r);
-    await expect(elf.locator('.toast')).toContainText('Llegó la carta');
+    await org.goto(r);
+    await expect(org.locator('.toast')).toContainText('Llegó la carta');
   }
-  await expect(elf.locator('.people .person')).toHaveCount(2);
-  await elf.locator('details.paste summary').click();
-  await elf.locator('#paste-replies').fill(`[20:01] Sofi: 📮 Acá va mi carta ${replies[2]}\n[20:02] Caro: y la mía de nuevo ${replies[0]}`);
-  await elf.getByRole('button', { name: 'Meter en el buzón' }).click();
-  await expect(elf.locator('.toast')).toContainText('1 carta nueva');
-  await expect(elf.locator('.people .person')).toHaveCount(3);
+  await expect(org.locator('.people .person')).toHaveCount(2);
+  await org.locator('details.paste summary').click();
+  await org.locator('#paste-replies').fill(`[20:01] Sofi: 📮 Acá va mi carta ${replies[2]}\n[20:02] Caro: y la mía de nuevo ${replies[0]}`);
+  await org.getByRole('button', { name: 'Meter en el buzón' }).click();
+  await expect(org.locator('.toast')).toContainText('1 carta nueva');
+  await expect(org.locator('.people .person')).toHaveCount(3);
 
-  // El elfo también juega: escribe su carta desde su celu
-  await elf.locator('#invite-self').click();
-  await elf.locator('#name').fill('Rama');
-  await elf.locator('#secret').fill('soy el elfo');
-  await elf.getByRole('button', { name: /Cerrar el sobre/ }).click();
-  await expect(elf.locator('.callout.ok')).toContainText('ya cayó en el buzón');
-  await elf.getByRole('link', { name: 'Volver al sorteo' }).click();
-  await expect(elf.locator('.people .person')).toHaveCount(4);
-  await shot(elf, `${tag}-ciegas-buzon`);
+  // El organizador también juega: escribe su carta desde su celu
+  await org.locator('#invite-self').click();
+  await org.locator('#name').fill('Rama');
+  await org.locator('#secret').fill('soy quien organiza');
+  await org.getByRole('button', { name: /Cerrar el sobre/ }).click();
+  await expect(org.locator('.callout.ok')).toContainText('ya cayó en el buzón');
+  await org.getByRole('link', { name: 'Volver al sorteo' }).click();
+  await expect(org.locator('.people .person')).toHaveCount(4);
+  await shot(org, `${tag}-ciegas-buzon`);
 
-  await elf.getByRole('button', { name: /Sortear/ }).click();
-  await expect(elf.locator('.send-item')).toHaveCount(4, { timeout: 20_000 });
+  await org.getByRole('button', { name: /Sortear/ }).click();
+  await expect(org.locator('.send-item')).toHaveCount(4, { timeout: 20_000 });
   const links = {};
-  for (const item of await elf.locator('.send-item').all()) {
+  for (const item of await org.locator('.send-item').all()) {
     const name = (await item.locator('.send-top b').textContent()).trim();
     links[name] = urlFromWhatsapp(await item.locator('a.btn-wa').getAttribute('href'));
     expect(links[name]).toContain('/regalo/#2.');
@@ -95,20 +94,20 @@ test('modo a ciegas de punta a punta', async ({ page: elf, browser }, info) => {
     got.Nico = await openGift(p, links.Nico, { secret: ['milanesa', 'MILANESA Napolitana'], screens: `${tag}-ciegas-secret` });
     await ctx.close();
   }
-  // El elfo intenta espiar el regalo de Sofi: necesita su palabra y no la tiene
+  // El organizador intenta espiar el regalo de Sofi: necesita su palabra y no la tiene
   {
-    await elf.goto(links.Sofi);
-    await elf.getByRole('button', { name: 'Sí, soy yo' }).click();
-    await expect(elf.locator('#secret')).toBeVisible();
-    await elf.locator('#secret').fill('soy el elfo');
-    await elf.getByRole('button', { name: /Abrir el candado/ }).click();
-    await expect(elf.locator('#secret-msg')).toContainText('Esa no es');
-    await expect(elf.locator('#inside')).toBeEmpty();
+    await org.goto(links.Sofi);
+    await org.getByRole('button', { name: 'Sí, soy yo' }).click();
+    await expect(org.locator('#secret')).toBeVisible();
+    await org.locator('#secret').fill('soy quien organiza');
+    await org.getByRole('button', { name: /Abrir el candado/ }).click();
+    await expect(org.locator('#secret-msg')).toContainText('Esa no es');
+    await expect(org.locator('#inside')).toBeEmpty();
   }
   // Sofi sí puede
   got.Sofi = await openGift(await ctxs.Sofi.newPage(), links.Sofi);
-  // El elfo abre el suyo (tiene su clave en este navegador)
-  got.Rama = await openGift(elf, links.Rama);
+  // El organizador abre el suyo (tiene su clave en este navegador)
+  got.Rama = await openGift(org, links.Rama);
 
   const names = Object.keys(links);
   expect(new Set(Object.values(got)).size).toBe(4);
@@ -118,7 +117,7 @@ test('modo a ciegas de punta a punta', async ({ page: elf, browser }, info) => {
   expect(errors).toEqual([]);
 });
 
-test('una carta abierta en otro navegador explica que es para el elfo', async ({ page, browser }, info) => {
+test('una carta abierta en otro navegador explica que es para el organizador', async ({ page, browser }, info) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Armar a ciegas' }).click();
   await expect(page.locator('#invite-url')).toContainText('/carta/#');
@@ -131,9 +130,9 @@ test('una carta abierta en otro navegador explica que es para el elfo', async ({
   await p.locator('#secret').fill('secreto123');
   await p.getByRole('button', { name: /Cerrar el sobre/ }).click();
   const reply = urlFromWhatsapp(await p.locator('a.btn-wa').getAttribute('href'));
-  // si alguien que no es el elfo abre la respuesta:
+  // si alguien que no es el organizador abre la respuesta:
   await p.goto(reply);
-  await expect(p.getByRole('heading', { name: 'Esta carta es para el elfo' })).toBeVisible();
+  await expect(p.getByRole('heading', { name: 'Esta carta es para el organizador' })).toBeVisible();
   // al volver a la invitación, recuerda que ya escribió
   await p.goto(inviteUrl);
   await expect(p.getByRole('heading', { name: '¡Ya escribiste tu carta!' })).toBeVisible();

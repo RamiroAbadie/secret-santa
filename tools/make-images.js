@@ -59,7 +59,7 @@ await render(page(`
   <div class="og">
     <div>
       <h1 class="hero-title"><span class="t1">Secret</span><span class="t2">Santa</span></h1>
-      <p class="tagline">el amigo invisible que no se chusmea</p>
+      <p class="tagline">el amigo invisible sin vueltas</p>
     </div>
     ${gift('vos')}
     <div class="sticker"><span>Navidad<b>35°</b>edición verano</span></div>

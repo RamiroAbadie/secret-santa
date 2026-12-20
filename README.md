@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="site/img/og.png" alt="Secret Santa: el amigo invisible que no se chusmea" width="720">
+  <img src="site/img/og.png" alt="Secret Santa: el amigo invisible sin vueltas" width="720">
 </p>
 
 <h1 align="center">🎅 Secret Santa</h1>
 
 <p align="center">
-  <b>El amigo invisible que no se chusmea.</b><br>
+  <b>El amigo invisible sin vueltas.</b><br>
   Armá el sorteo en un minuto, mandale a cada uno su link por WhatsApp y que nadie se entere de nada.<br>
   Gratis, sin registrarse, sin instalar nada y sin servidores que guarden nada.
 </p>
@@ -27,13 +27,13 @@
 
 Una web para organizar el **amigo invisible** con la familia, los amigos o el laburo. Es una Navidad bien de acá: a 35° a la sombra, con pan dulce, sidra y Papá Noel en ojotas.
 
+- 🧭 **Guía paso a paso**: arma un sorteo de prueba con vos y recorre todo, hasta abrir un regalo. Se puede cerrar en cualquier momento y retomar desde el botón **Guía**.
 - 🎁 **Cada uno abre su regalo desde su celu**, cuando quiera: confirma que es él, **tira del moño**, **rompe el papel** con el dedo y descubre a quién le regala.
 - 🔗 **Un link personal por persona**, listo para mandar por WhatsApp. No hace falta estar todos juntos.
 - 💑 **Exclusiones**: parejas que no se pueden tocar entre sí, o "Fulano no le regala a Mengano".
 - 🔁 **Sin cruces** (que A no le regale a B y B a A) y opción de **una sola ronda** (A→B→C→…→A) para abrir los regalos en orden.
 - 💰 **Presupuesto, fecha, lugar** y un mensaje del organizador, que se ven al abrir el regalo.
 - 💌 **Carta a Papá Noel**: pistas o deseos que sólo ve quien te regala.
-- 📅 **Agendar** el intercambio en el calendario del celu, con un recordatorio dos días antes.
 - 🙈 **Modo a ciegas**: ni el organizador puede espiar a quién le tocó a quién.
 - ❄️ Nieve que **se derrite cuando la tocás**, papel picado, luces de Navidad y un sello del Polo Norte.
 

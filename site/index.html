@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0e3b2c">
-  <title>Secret Santa · el amigo invisible que no se chusmea</title>
+  <title>Secret Santa · el amigo invisible sin vueltas</title>
   <meta name="description" content="Armá el amigo invisible en un minuto, mandale a cada uno su link por WhatsApp y que nadie se entere de nada. Gratis, sin registrarse y sin instalar nada.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:title" content="Secret Santa 🎅 el amigo invisible que no se chusmea">
+  <meta property="og:title" content="Secret Santa 🎅 el amigo invisible sin vueltas">
   <meta property="og:description" content="Armá el sorteo, mandá los links por WhatsApp y que nadie se entere. Gratis y sin registrarse.">
   <meta property="og:image" content="https://ramiroabadie.github.io/secret-santa/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,6 +29,7 @@
         <img src="img/favicon.svg" alt="" width="28" height="28">
         Secret Santa
       </a>
+      <button class="guia-btn" id="guia-btn" type="button"><span aria-hidden="true">🧭</span> Guía</button>
     </header>
 
     <main>
@@ -42,7 +43,7 @@
             <span class="t2">Santa</span>
           </h1>
 
-          <p class="tagline">el amigo invisible que no se chusmea</p>
+          <p class="tagline">el amigo invisible sin vueltas</p>
 
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 170 150" width="170" height="150">
@@ -68,7 +69,7 @@
             <img src="img/ojotas.svg" alt="" width="84" height="49">
           </div>
 
-          <p class="lead">Armá el sorteo en un minuto, mandale a cada uno <b>su</b> link por WhatsApp y que cada cual descubra a quién le toca desde su celu, cuando quiera. Nadie más se entera. Ni el elfo que lo organiza.</p>
+          <p class="lead">Armá el sorteo en un minuto, mandale a cada uno <b>su</b> link por WhatsApp y que cada cual descubra a quién le toca desde su celu, cuando quiera. Nadie más se entera, ni siquiera quien lo organiza.</p>
 
           <a class="btn btn-big" href="#armar"><span class="ico">🎄</span> Armar un sorteo</a>
 
@@ -87,7 +88,7 @@
 
         <section class="section" id="armar">
           <h2>¿Cómo lo <em>armamos</em>?</h2>
-          <p class="muted">Elegí según cuánto confíen en el elfo 😏</p>
+          <p class="muted">Elegí según cuánta privacidad quieran. ¿Primera vez? Tocá <b>Guía</b>, arriba de todo, y armamos uno de prueba.</p>
           <div class="modes">
             <article class="card mode">
               <div class="tag-title">Modo rápido</div>
@@ -118,7 +119,7 @@
         </section>
 
         <section class="section faq">
-          <h2>Preguntas de <em>los chusmas</em></h2>
+          <h2>Preguntas <em>frecuentes</em></h2>
           <details>
             <summary>¿Dónde se guardan los datos?</summary>
             <p>En ningún lado. El resultado del sorteo viaja cifrado adentro de cada link, en la parte que los navegadores nunca le mandan a ningún servidor. El organizador guarda su sorteo sólo en su propio navegador.</p>
@@ -142,7 +143,7 @@
         </section>
       </div>
 
-      <!-- ============ TALLER DEL ELFO (editor) ============ -->
+      <!-- ============ EDITOR DEL ORGANIZADOR ============ -->
       <div id="editor" hidden></div>
     </main>
 

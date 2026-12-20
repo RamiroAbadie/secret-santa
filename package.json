@@ -2,7 +2,7 @@
   "name": "secret-santa",
   "version": "1.0.0",
   "private": true,
-  "description": "Amigo invisible (Secret Santa) sin registro, sin servidor y sin chusmas.",
+  "description": "Amigo invisible (Secret Santa) sin registro y sin servidor.",
   "type": "module",
   "license": "MIT",
   "scripts": {

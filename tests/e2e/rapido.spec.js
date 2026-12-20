@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { watchErrors, urlFromWhatsapp, openGift, shot } from './helpers.js';
+import { test, expect, watchErrors, urlFromWhatsapp, openGift, shot } from './helpers.js';
 
 test('modo rápido de punta a punta', async ({ page, browser }, info) => {
   test.slow();
@@ -79,6 +78,9 @@ test('modo rápido de punta a punta', async ({ page, browser }, info) => {
     await expect(p.locator('#after')).toContainText('Quilmes');
     await expect(p.locator('#after')).toContainText('$');
     await expect(p.locator('#after')).toContainText('sidra fresca');
+    await expect(p.locator('#after')).toContainText('Mensaje de Rama, el organizador');
+    await expect(p.locator('#after')).not.toContainText('Pronóstico');
+    await expect(p.locator('#after')).not.toContainText('Agendar');
     // volver a envolver
     await p.getByRole('button', { name: /Volver a envolver/ }).click();
     await expect(p.locator('#bow')).toBeVisible();
@@ -112,7 +114,7 @@ test('el "No, no soy yo" no muestra nada', async ({ page }) => {
   const href = await page.locator('a.btn-wa').first().getAttribute('href');
   await page.goto(urlFromWhatsapp(href));
   await page.getByRole('button', { name: 'No', exact: true }).click();
-  await expect(page.locator('#help')).toContainText('cerrá esto');
+  await expect(page.locator('#help')).toContainText('cerrá esta página');
   await expect(page.locator('#inside')).toBeEmpty();
 });
 
@@ -130,17 +132,17 @@ test('reglas imposibles avisan antes de sortear', async ({ page }) => {
   await expect(page.locator('#feasible')).toContainText('A no tiene a quién regalarle');
 });
 
-test('link roto muestra el reno', async ({ page }) => {
+test('link roto avisa que está incompleto', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('regalo/#1.esto-no.es-un-link');
-  await expect(page.getByRole('heading', { name: /mordido por un reno/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Este link está incompleto' })).toBeVisible();
   await page.goto('carta/#nada');
-  await expect(page.getByRole('heading', { name: /mordida por un reno/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Esta invitación está incompleta' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test('404 propia', async ({ page }) => {
   const res = await page.goto('no-existe');
   expect(res.status()).toBe(404);
-  await expect(page.getByRole('heading', { name: /Papá Noel se sacó las botas/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No encontramos esta página' })).toBeVisible();
 });

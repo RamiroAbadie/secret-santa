@@ -2,12 +2,12 @@
 
 import { decorate, BOW_SVG } from '../fx/common.js';
 import { confetti } from '../fx/confetti.js';
-import { html, $, mount, toast, vibrate, prefersReducedMotion } from '../lib/html.js';
+import { html, $, mount, vibrate, prefersReducedMotion } from '../lib/html.js';
 import { parseGiftHash } from '../lib/links.js';
 import { unlockIdentity, openFor, keyId } from '../lib/seal.js';
 import * as store from '../lib/store.js';
 import { formatBudget, formatDate, countdown } from '../lib/format.js';
-import { buildIcs } from '../lib/ics.js';
+import { initGuide } from './guia.js';
 
 decorate();
 // Si cambia el link (otro regalo en la misma pestaña), empezamos de cero
@@ -30,6 +30,7 @@ async function init() {
   document.title = `🎁 Para ${data.g} · Secret Santa`;
   renderScene();
   showGate();
+  initGuide('regalo', { sid: data.s });
 }
 
 // ---------------------------------------------------------------------
@@ -89,7 +90,7 @@ function showGate() {
     </div>`);
   $('#yes').onclick = onYes;
   $('#no').onclick = () => {
-    setHelp(html`<b>Entonces cerrá esto, che</b> 🙈<br>Este regalo es de ${data.g}. Si te llegó por error, avisale a quien organizó el sorteo.`);
+    setHelp(html`<b>Entonces cerrá esta página</b> 🙈<br>Este regalo es de ${data.g}. Si te llegó por error, avisale a quien organizó el sorteo.`);
     setControls(html`<button class="link-btn" id="back">Ups, sí era yo</button>`);
     $('#back').onclick = showGate;
   };
@@ -220,7 +221,7 @@ function showRibbon() {
     if (e.detail === 0) return untie();
     taps++;
     if (taps >= 2) untie();
-    else setHelp(html`¡Más fuerte! 💪 <b>Arrastralo para abajo</b><br><small class="muted">(o tocalo otra vez)</small>`);
+    else setHelp(html`¡Casi! <b>Arrastralo para abajo</b><br><small class="muted">(o tocalo otra vez)</small>`);
   });
 }
 
@@ -300,7 +301,7 @@ function reveal() {
   vibrate([30, 60, 30, 60, 80]);
   const rect = $('#gift-area').getBoundingClientRect();
   confetti({ x: (rect.left + rect.width / 2) / innerWidth, y: (rect.top + rect.height / 2) / innerHeight });
-  setHelp(html`<b>¡Shhh!</b> Esto queda entre vos y Papá Noel 🤫`);
+  setHelp(html`<b>¡Listo!</b> No se lo cuentes a nadie 🤫`);
   setControls('');
 
   const budget = formatBudget(ev.b);
@@ -310,16 +311,14 @@ function reveal() {
     <section class="after card">
       <ul class="facts">
         ${when ? html`<li><span class="ico">📅</span><div><b>Cuándo</b><span>${when}</span>${left ? html` <span class="thermo">${left}</span>` : ''}</div></li>` : ''}
-        ${budget ? html`<li><span class="ico">💰</span><div><b>Presupuesto</b><span>${budget}</span><br><small class="muted">Ni un peso más, que después viene enero.</small></div></li>` : ''}
+        ${budget ? html`<li><span class="ico">💰</span><div><b>Presupuesto</b><span>${budget}</span></div></li>` : ''}
         ${ev.p ? html`<li><span class="ico">📍</span><div><b>Dónde</b><span>${ev.p}</span></div></li>` : ''}
-        <li><span class="ico">🌡️</span><div><b>Pronóstico</b><span>35° a la sombra (seguro)</span><br><small class="muted">Si regalás chocolate, que no se derrita.</small></div></li>
       </ul>
       ${secret.w
         ? html`<div class="wishes"><h3>💌 La carta de ${secret.r} a Papá Noel</h3><p>${secret.w}</p></div>`
-        : html`<p class="callout"><span class="ico">🕵️</span><span>${secret.r} no dejó pistas. Te toca hacer de detective.</span></p>`}
-      ${ev.m ? html`<p class="elf-note"><b>${ev.o ? `${ev.o}, el elfo a cargo,` : 'El elfo a cargo'} dice:</b> “${ev.m}”</p>` : ''}
+        : html`<p class="callout"><span class="ico">🕵️</span><span>${secret.r} no dejó pistas ni deseos.</span></p>`}
+      ${ev.m ? html`<p class="org-note"><b>${ev.o ? `Mensaje de ${ev.o}, el organizador:` : 'Mensaje del organizador:'}</b> “${ev.m}”</p>` : ''}
       <div class="btn-row">
-        ${ev.d ? html`<button class="btn btn-sm btn-green" id="ics">📅 Agendar</button>` : ''}
         <button class="btn btn-sm btn-light" id="rewrap">🎁 Volver a envolver</button>
       </div>
     </section>`);
@@ -329,23 +328,7 @@ function reveal() {
     showRibbon();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const ics = $('#ics');
-  if (ics) ics.onclick = () => downloadIcs(ev);
   $('#after').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-}
-
-function downloadIcs(ev) {
-  const text = buildIcs(ev, { uid: (data.s || 'ss') + '-' + Date.now(), description: 'Secret Santa 🎅 ¡No te olvides el regalo!' });
-  if (!text) return;
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'secret-santa.ics';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toast('📅 Listo, abrí el archivo para agendarlo');
 }
 
 // ---------------------------------------------------------------------
@@ -354,8 +337,8 @@ function showBroken() {
   document.title = 'Link roto · Secret Santa';
   mount(app, html`
     <section class="card oops">
-      <div class="big" aria-hidden="true">🦌</div>
-      <h2>Este link llegó mordido por un reno</h2>
+      <div class="big" aria-hidden="true">🔗</div>
+      <h2>Este link está incompleto</h2>
       <p>Parece que se cortó en el camino. Pedile a quien organizó el sorteo que te lo mande de nuevo, y abrilo entero (con todo lo que viene después del <b>#</b>).</p>
       <a class="btn" href="../">Ir al inicio</a>
     </section>`);

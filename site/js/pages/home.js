@@ -1,4 +1,4 @@
-// Portada + taller del elfo (el organizador).
+// Portada + editor del organizador.
 
 import { decorate } from '../fx/common.js';
 import { confetti } from '../fx/confetti.js';
@@ -12,6 +12,7 @@ import {
   giftLinkSimple, giftLinkBlind, inviteLink, findReplies, openReply, whatsappUrl,
 } from '../lib/links.js';
 import { formatBudget, formatDate, splitNames } from '../lib/format.js';
+import { initGuide } from './guia.js';
 
 decorate();
 
@@ -55,7 +56,7 @@ function showHome() {
   current = null;
   editorEl.hidden = true;
   homeEl.hidden = false;
-  document.title = 'Secret Santa · el amigo invisible que no se chusmea';
+  document.title = 'Secret Santa · el amigo invisible sin vueltas';
   renderMine();
 }
 
@@ -67,7 +68,7 @@ function renderMine() {
       <span aria-hidden="true">${s.mode === 'ciegas' ? '🙈' : '⚡'}</span>
       <div class="info">
         <b>${s.ev.n || 'Sorteo sin nombre'}</b>
-        <small>${s.people.length} ${s.people.length === 1 ? 'persona' : 'personas'} · ${s.drawnAt ? '✅ sorteado' : '✏️ en preparación'}${s.ev.d ? ' · ' + formatDate(s.ev.d) : ''}</small>
+        <small>${s.people.length} ${s.people.length === 1 ? 'persona' : 'personas'} · ${s.demo ? '🧪 prueba · ' : ''}${s.drawnAt ? '✅ sorteado' : '✏️ en preparación'}${s.ev.d ? ' · ' + formatDate(s.ev.d) : ''}</small>
       </div>
       <a class="btn btn-sm btn-green" href="#/sorteo/${s.id}">Abrir</a>
       <button class="icon-btn" data-del="${s.id}" aria-label="Borrar ${s.ev.n || 'sorteo'}">🗑️</button>
@@ -125,7 +126,7 @@ function ask(title, text, okLabel = 'Dale', cancelLabel = 'Mejor no') {
 }
 
 // =====================================================================
-// Taller del elfo
+// Editor del organizador
 // =====================================================================
 
 function save() {
@@ -178,7 +179,7 @@ async function render() {
   const parts = [html`
     <div class="editor-head">
       <button class="btn btn-ghost btn-sm" data-act="home">← Mis sorteos</button>
-      <span class="pill">${s.mode === 'ciegas' ? '🙈 Modo a ciegas' : '⚡ Modo rápido'}</span>
+      <span class="pill">${s.demo ? '🧪 Prueba · ' : ''}${s.mode === 'ciegas' ? '🙈 Modo a ciegas' : '⚡ Modo rápido'}</span>
     </div>`];
 
   if (drawn) {
@@ -215,7 +216,7 @@ function setField(path, value) {
 
 function eventCard() {
   return html`
-  <section class="card">
+  <section class="card" data-card="event">
     <div class="tag-title"><span class="num">1</span> El evento</div>
     <div class="fields two">
       <label class="field full"><span>¿Cómo se llama el sorteo?</span>
@@ -228,9 +229,9 @@ function eventCard() {
         <span class="input-money"><input type="number" data-f="ev.b" inputmode="numeric" min="0" step="500" placeholder="20000"></span></label>
       <label class="field"><span>Lugar <small>(opcional)</small></span>
         <input type="text" data-f="ev.p" maxlength="80" placeholder="Lo de la tía Marta"></label>
-      <label class="field full"><span>Mensaje del elfo <small>(opcional)</small></span>
-        <textarea data-f="ev.m" maxlength="280" placeholder="Traigan algo fresco que va a hacer un calor bárbaro 🥵"></textarea></label>
-      <label class="field full"><span>Tu nombre, elfo a cargo <small>(opcional)</small></span>
+      <label class="field full"><span>Mensaje para todos <small>(opcional)</small></span>
+        <textarea data-f="ev.m" maxlength="280" placeholder="Nos juntamos después de cenar."></textarea></label>
+      <label class="field full"><span>Tu nombre, como organizador <small>(opcional)</small></span>
         <input type="text" data-f="ev.o" maxlength="40" placeholder="Rama" autocomplete="given-name"></label>
     </div>
   </section>`;
@@ -253,9 +254,9 @@ function personRow(p, { editable }) {
 
 function peopleCard(s) {
   return html`
-  <section class="card">
-    <div class="tag-title"><span class="num">2</span> ¿Quiénes juegan?</div>
-    <p class="hint">Si vos también participás, agregate. Tu link lo abrís igual que todos (y con los ojos bien abiertos, que nadie te lo va a spoilear).</p>
+  <section class="card" data-card="people">
+    <div class="tag-title"><span class="num">2</span> ¿Quiénes participan?</div>
+    <p class="hint">Si vos también participás, agregate: tu link lo abrís igual que los demás.</p>
     <form class="add-row" data-form="add" autocomplete="off">
       <label class="sr-only" for="add-name">Nombre</label>
       <input type="text" id="add-name" maxlength="200" placeholder="Nombre (o varios separados por coma)" enterkeyhint="done">
@@ -274,8 +275,8 @@ function counterText(n) {
 
 function inviteCard(s) {
   return html`
-  <section class="card">
-    <div class="tag-title"><span class="num">2</span> Invitá a la banda</div>
+  <section class="card" data-card="people">
+    <div class="tag-title"><span class="num">2</span> Invitá al grupo</div>
     <p>Mandá este link al grupo. Cada uno escribe su <b>carta a Papá Noel</b>, elige una palabra secreta y te la devuelve <b>por privado</b>.</p>
     <label class="field"><span>Tu WhatsApp para recibir las cartas <small>(opcional)</small></span>
       <input type="tel" data-f="phone" inputmode="tel" placeholder="54 9 11 2233 4455" autocomplete="tel">
@@ -305,9 +306,9 @@ function inviteCard(s) {
 function rulesCard(s) {
   const opts = s.people.map((p) => html`<option value="${p.id}">${p.name}</option>`);
   return html`
-  <section class="card">
-    <div class="tag-title"><span class="num">3</span> Reglas de la casa</div>
-    <p class="hint">Parejas que no se pueden tocar entre sí, o alguien que no le puede regalar a otro (porque ya se regalan igual, o porque no se hablan desde el asado del 2019).</p>
+  <section class="card" data-card="rules">
+    <div class="tag-title"><span class="num">3</span> Reglas</div>
+    <p class="hint">Parejas que no se tienen que regalar entre sí, o alguien que no le puede regalar a otra persona.</p>
     ${s.people.length >= 2 ? html`
       <div class="rule-builder">
         <label class="sr-only" for="ex-a">Persona</label>
@@ -336,7 +337,7 @@ function drawCard(s) {
   const n = s.people.length;
   return html`
   <section class="card" id="draw-card">
-    <div class="tag-title"><span class="num">4</span> ¡A sortear!</div>
+    <div class="tag-title"><span class="num">4</span> Sortear</div>
     <div class="draw-zone" id="draw-zone">
       <div class="sack" aria-hidden="true">🎅</div>
       <p>${n >= 3 ? `Listo para sortear entre ${n} personas.` : 'Cuando haya al menos 3 personas, se puede sortear.'}</p>
@@ -390,7 +391,7 @@ function sendCard(s) {
         </div>
       </li>`)}
     </ul>
-    ${s.mode === 'rapido' ? html`<p class="hint">🙈 Promesa de elfo: no abras links ajenos. La página no te muestra nada, pero el link es el link.</p>` : html`<p class="hint">🔒 Cada sobre se abre sólo con la palabra secreta de quien lo recibe. Ni vos podés espiar.</p>`}
+    ${s.mode === 'rapido' ? html`<p class="hint">🙈 No abras los links de los demás: cada uno muestra a quién le regala esa persona.</p>` : html`<p class="hint">🔒 Cada sobre se abre sólo con la palabra secreta de quien lo recibe. Ni vos podés espiar.</p>`}
   </section>`;
 }
 
@@ -559,7 +560,7 @@ editorEl.addEventListener('click', async (e) => {
   }
 });
 
-const DRAW_LINES = ['Mezclando papelitos…', 'Consultando a los renos…', 'Envolviendo regalos…', 'Cerrando sobres…'];
+const DRAW_LINES = ['Mezclando papelitos…', 'Armando los links…', 'Cerrando sobres…'];
 
 async function doDraw(btn) {
   const s = current;
@@ -644,9 +645,8 @@ function orphanReply() {
   mount(editorEl, html`
   <section class="card oops">
     <div class="big" aria-hidden="true">📮</div>
-    <h2>Esta carta es para el elfo</h2>
+    <h2>Esta carta es para el organizador</h2>
     <p>Este link es una carta a Papá Noel para quien organiza el sorteo. Si sos vos, abrilo desde el <b>mismo celu y el mismo navegador</b> donde armaste el sorteo (o copialo y pegalo en el buzón).</p>
-    <p>Si no sos el elfo… shhh, hacé como que no viste nada 🤫</p>
     <div class="btn-row center">
       <button class="btn btn-light" data-act="copy-orphan">Copiar el link</button>
       <button class="btn btn-ghost" data-act="home">Ir al inicio</button>
@@ -681,3 +681,4 @@ async function importReplies(text) {
 }
 
 route();
+initGuide('home');

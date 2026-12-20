@@ -108,7 +108,8 @@ a { color: inherit; }
   z-index: 0;
 }
 
-.page { position: relative; z-index: 1; }
+/* overflow-x: clip: los pedazos de papel que vuelan no ensanchan la página en el celu */
+.page { position: relative; z-index: 1; overflow-x: clip; }
 
 /* ---------- Guirnalda de luces ---------- */
 
@@ -1100,8 +1101,8 @@ dialog h3 { color: var(--pino); }
 .wishes h3 { font-size: 1rem; margin: 0 0 6px; color: var(--frutilla-2); }
 .wishes p { margin: 0; font-family: var(--font-hand); font-size: 1.45rem; line-height: 30px; color: var(--birome); white-space: pre-wrap; word-break: break-word; }
 
-.elf-note { margin-top: 14px; font-style: italic; color: var(--tinta-2); }
-.elf-note b { font-style: normal; }
+.org-note { margin-top: 14px; font-style: italic; color: var(--tinta-2); }
+.org-note b { font-style: normal; }
 
 .confetti {
   position: fixed;
@@ -1272,3 +1273,92 @@ dialog h3 { color: var(--pino); }
 }
 .stamp div { border-radius: 2px; }
 .letter .postmark { top: 58px; right: 34px; width: 70px; height: 70px; }
+
+/* ==========================================================================
+   Guía paso a paso
+   ========================================================================== */
+
+.guia-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1.5px solid rgba(253, 246, 232, 0.35);
+  border-radius: 999px;
+  background: rgba(253, 246, 232, 0.08);
+  color: var(--crema);
+  font: 700 0.9rem var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.guia-btn:hover { background: rgba(253, 246, 232, 0.16); }
+
+.guia { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+
+.guia-spot {
+  position: fixed;
+  border-radius: 16px;
+  box-shadow: 0 0 0 200vmax rgba(5, 25, 18, 0.62);
+  outline: 3px solid var(--dorado);
+  outline-offset: 0;
+  transition: opacity 0.25s;
+}
+.guia-spot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 3px solid var(--dorado);
+  animation: guia-pulse 1.6s ease-out infinite;
+}
+.guia-spot.off { opacity: 0; }
+.guia-spot.full { left: 50%; top: 50%; width: 0; height: 0; outline: 0; }
+.guia-spot.full::after { display: none; }
+@keyframes guia-pulse {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.06); }
+}
+
+.guia-card {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: min(460px, calc(100% - 20px));
+  max-height: 46vh;
+  overflow: auto;
+  padding: 12px 16px 14px;
+  border-radius: var(--radius);
+  border-top: 5px solid var(--frutilla);
+  background: var(--crema);
+  color: var(--tinta);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+.guia-card.top { bottom: auto; top: calc(10px + env(safe-area-inset-top)); }
+.guia-card.enter { animation: guia-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes guia-in {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.guia-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-right: -8px; }
+.guia-count { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--frutilla-2); }
+.guia-x { width: 36px; height: 36px; flex-basis: 36px; color: var(--tinta-2); }
+.guia-bar { height: 4px; margin: 2px 0 10px; border-radius: 4px; background: #eadfc7; overflow: hidden; }
+.guia-bar i { display: block; height: 100%; background: var(--pino-3); border-radius: inherit; }
+.guia-card h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.18rem; color: var(--pino); }
+.guia-card p { margin: 0 0 12px; font-size: 0.97rem; line-height: 1.45; }
+.guia-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.guia-actions .guia-back { margin-right: auto; color: var(--tinta-2); }
+.guia-wait { font-size: 0.9rem; color: var(--tinta-2); font-style: italic; }
+
+/* Lugar para poder subir lo último de la página por encima de la tarjeta */
+body.guia-on { padding-bottom: 45vh; }
+body.guia-on .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -180%); }
+body.guia-on .toast.show { transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .guia-spot::after { animation: none; }
+  .guia-card.enter { animation: none; }
+}

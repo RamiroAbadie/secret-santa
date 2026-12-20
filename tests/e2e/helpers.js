@@ -1,4 +1,13 @@
-import { expect } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
+
+/** Igual que el test de Playwright, pero sin el aviso de la guía de la primera visita. */
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.addInitScript(() => localStorage.setItem('ss:guia:visto:v1', '1'));
+    await use(page);
+  },
+});
+export { expect };
 
 /** Junta los errores de consola y de página (incluye violaciones de CSP). */
 export function watchErrors(page) {
@@ -55,7 +64,7 @@ export async function openGift(page, url, { secret, drag = true, screens } = {})
     await page.mouse.up();
   } else {
     await bow.click();
-    await expect(page.locator('#help')).toContainText('Más fuerte');
+    await expect(page.locator('#help')).toContainText('Casi');
     await bow.click();
   }
   await expect(page.locator('#bow')).toHaveCount(0);
@@ -71,8 +80,9 @@ export async function openGift(page, url, { secret, drag = true, screens } = {})
     await page.mouse.move(paper.x + paper.width - 4, y + 30, { steps: 24 });
     await page.mouse.up();
   } else {
-    for (let i = 0; i < 8 && !(await page.locator('#after .facts').count()); i++) {
-      await page.locator('#rip').click({ timeout: 1500 }).catch(() => {});
+    const until = Date.now() + 30_000;
+    while (Date.now() < until && !(await page.locator('#after .facts').count())) {
+      await page.locator('#rip').click({ timeout: 5000 }).catch(() => {});
     }
   }
   await expect(page.locator('#after .facts')).toBeVisible();

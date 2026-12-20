@@ -16,7 +16,7 @@ export function rootUrl(path = '') {
 }
 
 // Datos del evento en formato compacto: n nombre, d fecha, t hora, p lugar,
-// b presupuesto, m mensaje del elfo, o nombre del elfo.
+// b presupuesto, m mensaje del organizador, o nombre del organizador.
 export function compactEvent(ev) {
   const out = {};
   for (const k of ['n', 'd', 't', 'p', 'b', 'm', 'o']) {
@@ -73,7 +73,7 @@ export async function parseInviteHash(hash) {
   return { key, ...d };
 }
 
-// ---------- Respuesta al buzón del elfo ----------
+// ---------- Respuesta al buzón del organizador ----------
 
 export async function replyLink({ sid, key, name, wish, pub, wk }) {
   const data = await sealWith(key, { v: 1, n: name, w: wish || '', k: pub, wk });
